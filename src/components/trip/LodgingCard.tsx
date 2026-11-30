@@ -50,9 +50,6 @@ export function LodgingCard({ trip, listings }: { trip: Trip; listings: Listing[
           <Button label={t('lodging.open')} variant="small" onPress={open} style={styles.button} />
         </View>
       )}
-      <AppText variant="caption" color={colors.textMuted} style={styles.more}>
-        {t('lodging.otherPolls')}
-      </AppText>
     </View>
   );
 }
@@ -69,5 +66,4 @@ const styles = StyleSheet.create({
   title: { paddingRight: 64 },
   text: { fontSize: 15, lineHeight: 21 },
   button: { alignSelf: 'flex-start', marginTop: space.s },
-  more: { textAlign: 'center' },
 });

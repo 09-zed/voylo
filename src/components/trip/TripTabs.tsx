@@ -4,7 +4,7 @@ import { t } from '@/i18n';
 import { colors, fonts, radius, space, touchTarget } from '@/theme';
 import { AppText } from '../AppText';
 
-export const TRIP_TABS = ['apercu', 'dates', 'sondages', 'planning', 'depenses'] as const;
+export const TRIP_TABS = ['apercu', 'dates', 'logement', 'planning', 'depenses'] as const;
 export type TripTab = (typeof TRIP_TABS)[number];
 
 export function isTripTab(value: unknown): value is TripTab {

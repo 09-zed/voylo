@@ -5,7 +5,7 @@
 
 Ce document est notre référence pour tout le projet. On le met à jour à chaque décision importante.
 
-- **Statut** : étapes 0 à 6 terminées. Étape 7 en cours : le swipe logement est codé (ajouter une annonce, swiper, verdict, « C'est un match ! », validation par l'organisateur), à tester sur iPhone. Reste dans l'étape 7 : les sondages classiques (activités, restos…).
+- **Statut** : étapes 0 à 7 terminées (le swipe logement est codé, à tester sur iPhone). Inscription Apple Developer lancée le 30 novembre. Prochaine étape : gérer son voyage (le minimum), puis les dépenses légères. Objectif : version TestFlight vers le 15–20 décembre, pour le week-end du 30 décembre.
 - **Maquettes de référence** : tableau « Voylo — Maquettes de l'app » (https://claude.ai/artifact/3Rrk1EXcxvN3G4TWPgsg1N)
 - **Dernière mise à jour** : 25 novembre 2026 (maquettes de toute l'app, swipe logement)
 
@@ -128,6 +128,8 @@ Projet perso, destiné à devenir public. Pas d'échéance fixe : on avance éta
 - L'organisateur peut transformer une plage en sondage ou la fixer directement.
 
 ### Sondages
+- **Décision du 30 novembre : pas de sondages classiques.** WhatsApp en a déjà, et un sondage générique ne fait rien de son résultat. Les vraies décisions (dates, budget, logement) ont chacune leur outil. Les activités se voteront dans le planning (« chaud / pas chaud » sur une proposition). L'onglet du voyage s'appelle « Logement ».
+- Idées d'origine, gardées pour mémoire :
 - Types : destination, dates, logement, transport, activité, ou libre.
 - Une option peut contenir un titre, un lien, un prix, une photo et une note.
 - Vote simple ou choix multiple, au choix du créateur.
@@ -308,15 +310,16 @@ Chaque étape se termine par quelque chose que tu peux tester sur ton iPhone.
 | 4 | ✅ **Voyages et invitations** : créer, lister, rejoindre avec un code | Créer un voyage, le rejoindre |
 | 5 | ✅ **Dispos, budget et dates compatibles** | Tes dispos, le calendrier du groupe, le budget commun |
 | 6 | ✅ **Nouvelle navigation** : onglets Accueil, Voyages, Profil ; onglets du voyage ; Accueil social | L'app avec sa vraie structure |
-| 7 | 🟡 **Sondages et swipe logement** : swipe logement fait, sondages classiques à suivre | Ajouter des annonces, swiper, voir le verdict |
-| 8 | **Dépenses légères** : nées des décisions (« Qui a payé ? »), ajout en 3 secondes, « Pour être quittes » au retour | Valider un logement, dire qui a payé, voir qui doit quoi |
-| 9 | **Planning** jour par jour | Construire le programme d'un voyage |
-| 10 | **Gérer son voyage** : modifier, quitter, retirer quelqu'un, photo de profil, mises à jour en direct | Changer les infos d'un voyage |
-| 11 | **Finitions et stickers** : animations, célébrations, états vides | La V1 complète |
-| 12 | **Passage en vrai** : compte Apple Developer, version TestFlight, connexion Apple et Google, nom de domaine, liens d'invitation, notifications | L'app installée « pour de vrai », envoyée à tes amis |
-| 13 | **Lancement public** : App Store, page de présentation, politique de confidentialité | — |
+| 7 | ✅ **Swipe logement** (les sondages classiques sont abandonnés, voir section 4) | Ajouter des annonces, swiper, voir le verdict |
+| 8 | **Gérer son voyage, le minimum** : modifier le nom et les dates, quitter un voyage | Corriger une erreur, quitter un voyage |
+| 9 | **Dépenses légères** : nées des décisions (« Qui a payé ? »), ajout en 3 secondes, « Pour être quittes » au retour | Valider un logement, dire qui a payé, voir qui doit quoi |
+| 10 | **Passage en vrai** : compte Apple Developer, nom de domaine pour les e-mails, connexion Apple, version TestFlight | L'app installée chez tes potes avant le 30 décembre |
+| 11 | **Planning** jour par jour, avec « chaud / pas chaud » sur les activités | Construire le programme d'un voyage |
+| 12 | **Le reste de « Gérer son voyage »** : retirer quelqu'un, photo de profil, mises à jour en direct, notifications, connexion Google, liens d'invitation | — |
+| 13 | **Finitions et stickers** : animations, célébrations, états vides | La V1 complète |
+| 14 | **Lancement public** : App Store, page de présentation, politique de confidentialité | — |
 
-L'ordre des étapes 7 à 12 peut bouger. Pour que tes amis utilisent Voylo pendant le week-end du 30 décembre, il faudra faire l'étape 12 avant, et l'inscription Apple Developer peut prendre quelques jours : mieux vaut la lancer tôt.
+Les étapes 8 à 10 sont à finir avant le week-end du 30 décembre ; l'ordre de la suite peut bouger selon les retours du groupe test. L'inscription Apple Developer est lancée depuis le 30 novembre.
 
 ---
 

@@ -107,7 +107,7 @@ export default function TripScreen() {
           <Overview trip={trip} planning={planning} listings={listings} me={me} solo={solo} onOpen={setTab} />
         )}
         {tab === 'dates' && <GroupDates trip={trip} planning={planning} isOrganizer={isOrganizer} onChanged={refresh} />}
-        {tab === 'sondages' && <LodgingCard trip={trip} listings={listings} />}
+        {tab === 'logement' && <LodgingCard trip={trip} listings={listings} />}
         {tab === 'planning' && <ComingSoon title={t('soon.planningTitle')} text={t('soon.planningText')} sticker="pin" />}
         {tab === 'depenses' && <ComingSoon title={t('soon.depensesTitle')} text={t('soon.depensesText')} sticker="billet" />}
       </View>
@@ -185,7 +185,7 @@ function Overview({
           value={lodgingValue}
           foot={chosen ? t('overview.lodgingChosen') : ''}
           background={chosen ? colors.limeTint : colors.surface}
-          onPress={() => onOpen('sondages')}
+          onPress={() => onOpen('logement')}
         />
         <Tile label={t('overview.expensesTile')} value={t('overview.soon')} background={colors.lime} onPress={() => onOpen('depenses')} />
       </View>
