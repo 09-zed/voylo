@@ -79,12 +79,19 @@ export default function TripScreen() {
           <RoundButton label={t('common.back')} onPress={goBack}>
             <Path d="m15 18-6-6 6-6" />
           </RoundButton>
-          <RoundButton label={t('trip.invite')} onPress={share}>
-            <Path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-            <Circle cx={9} cy={7} r={4} />
-            <Path d="M19 8v6" />
-            <Path d="M22 11h-6" />
-          </RoundButton>
+          <View style={styles.heroActions}>
+            <RoundButton label={t('trip.invite')} onPress={share}>
+              <Path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <Circle cx={9} cy={7} r={4} />
+              <Path d="M19 8v6" />
+              <Path d="M22 11h-6" />
+            </RoundButton>
+            <RoundButton label={t('manage.open')} onPress={() => router.push({ pathname: '/voyage/[id]/reglages', params: { id } })}>
+              <Circle cx={5} cy={12} r={1.2} />
+              <Circle cx={12} cy={12} r={1.2} />
+              <Circle cx={19} cy={12} r={1.2} />
+            </RoundButton>
+          </View>
         </View>
         <AppText variant="display" color={cover.textColor} accessibilityRole="header" style={styles.heroTitle}>
           {trip.name}
@@ -287,6 +294,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   heroBar: { flexDirection: 'row', justifyContent: 'space-between' },
+  heroActions: { flexDirection: 'row', gap: space.s },
   round: { width: touchTarget, height: touchTarget, borderRadius: radius.pill, backgroundColor: colors.white, alignItems: 'center', justifyContent: 'center' },
   pressed: { transform: [{ scale: 0.97 }] },
   heroTitle: { marginTop: 'auto', paddingTop: space.xxl, fontSize: 36, lineHeight: 40, maxWidth: 260 },

@@ -78,3 +78,9 @@ export function formatEuros(amount: number) {
     maximumFractionDigits: 0,
   }).format(amount);
 }
+
+/** "2026-12-30" → "30/12/2026", for prefilling a date field. */
+export function isoToInput(iso: string) {
+  const [y, m, d] = iso.split('-');
+  return `${d}/${m}/${y}`;
+}

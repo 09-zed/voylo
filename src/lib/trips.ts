@@ -134,6 +134,38 @@ export async function joinTrip(code: string) {
   return data as string;
 }
 
+/** Organizers only. Throws "invalid_range" when the last day is before the first. */
+export async function updateTrip(input: {
+  id: string;
+  name: string;
+  cover: CoverKey | null;
+  periodLabel: string | null;
+  startDate: string | null;
+  endDate: string | null;
+}) {
+  const { error } = await supabase.rpc('update_trip', {
+    target_trip: input.id,
+    new_name: input.name,
+    new_cover: input.cover,
+    new_period: input.periodLabel,
+    new_start: input.startDate,
+    new_end: input.endDate,
+  });
+  if (error) throw error;
+}
+
+/** The last member to leave deletes the trip; a lone organizer hands the role on. */
+export async function leaveTrip(id: string) {
+  const { error } = await supabase.rpc('leave_trip', { target_trip: id });
+  if (error) throw error;
+}
+
+/** Organizers only. Removes the trip for everyone. */
+export async function deleteTrip(id: string) {
+  const { error } = await supabase.from('trips').delete().eq('id', id);
+  if (error) throw error;
+}
+
 /** Loads data when the screen is shown, and again each time it comes back into view. */
 export function useLoad<T>(load: () => Promise<T>) {
   const [data, setData] = useState<T | null>(null);

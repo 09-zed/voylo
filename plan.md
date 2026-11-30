@@ -5,7 +5,7 @@
 
 Ce document est notre référence pour tout le projet. On le met à jour à chaque décision importante.
 
-- **Statut** : étapes 0 à 7 terminées (le swipe logement est codé, à tester sur iPhone). Inscription Apple Developer lancée le 30 novembre. Prochaine étape : gérer son voyage (le minimum), puis les dépenses légères. Objectif : version TestFlight vers le 15–20 décembre, pour le week-end du 30 décembre.
+- **Statut** : étapes 0 à 7 terminées (le swipe logement est codé, à tester sur iPhone). Inscription Apple Developer lancée le 30 novembre. Étape 8 codée (modifier le voyage, le quitter, le supprimer), à tester. Prochaine étape : les dépenses légères. Objectif : version TestFlight vers le 15–20 décembre, pour le week-end du 30 décembre.
 - **Maquettes de référence** : tableau « Voylo — Maquettes de l'app » (https://claude.ai/artifact/3Rrk1EXcxvN3G4TWPgsg1N)
 - **Dernière mise à jour** : 25 novembre 2026 (maquettes de toute l'app, swipe logement)
 
@@ -311,7 +311,7 @@ Chaque étape se termine par quelque chose que tu peux tester sur ton iPhone.
 | 5 | ✅ **Dispos, budget et dates compatibles** | Tes dispos, le calendrier du groupe, le budget commun |
 | 6 | ✅ **Nouvelle navigation** : onglets Accueil, Voyages, Profil ; onglets du voyage ; Accueil social | L'app avec sa vraie structure |
 | 7 | ✅ **Swipe logement** (les sondages classiques sont abandonnés, voir section 4) | Ajouter des annonces, swiper, voir le verdict |
-| 8 | **Gérer son voyage, le minimum** : modifier le nom et les dates, quitter un voyage | Corriger une erreur, quitter un voyage |
+| 8 | ✅ **Gérer son voyage, le minimum** : modifier le nom, l'ambiance et les dates, quitter un voyage (un organisateur seul passe le rôle au plus ancien membre ; le dernier qui part supprime le voyage), supprimer un voyage | Corriger une erreur, quitter un voyage |
 | 9 | **Dépenses légères** : nées des décisions (« Qui a payé ? »), ajout en 3 secondes, « Pour être quittes » au retour | Valider un logement, dire qui a payé, voir qui doit quoi |
 | 10 | **Passage en vrai** : compte Apple Developer, nom de domaine pour les e-mails, connexion Apple, version TestFlight | L'app installée chez tes potes avant le 30 décembre |
 | 11 | **Planning** jour par jour, avec « chaud / pas chaud » sur les activités | Construire le programme d'un voyage |

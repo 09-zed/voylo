@@ -1,18 +1,16 @@
-import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
+import { CoverPicker } from '@/components/CoverPicker';
 import { FormScreen } from '@/components/FormScreen';
 import { TextField } from '@/components/TextField';
 import { t } from '@/i18n';
-import { COVERS, coverLabel } from '@/lib/covers';
 import { daysUntil, maskDateInput, parseDateInput } from '@/lib/dates';
 import { reportError } from '@/lib/report';
 import { createTrip, type CoverKey } from '@/lib/trips';
-import { colors, radius, space, touchTarget } from '@/theme';
+import { colors } from '@/theme';
 
 export default function NewTripScreen() {
   const [name, setName] = useState('');
@@ -76,32 +74,7 @@ export default function NewTripScreen() {
         autoFocus
       />
 
-      <View style={styles.group}>
-        <AppText variant="caption">{t('create.coverLabel')}</AppText>
-        <View style={styles.covers} accessibilityRole="radiogroup">
-          {COVERS.map((c) => {
-            const selected = c.key === cover;
-            return (
-              <Pressable
-                key={c.key}
-                accessibilityRole="radio"
-                accessibilityState={{ checked: selected }}
-                onPress={() => setCover(c.key)}
-                style={({ pressed }) => [styles.cover, selected && styles.coverSelected, pressed && styles.pressed]}
-              >
-                {c.photo !== undefined ? (
-                  <Image source={c.photo} style={styles.thumb} contentFit="cover" />
-                ) : (
-                  <View style={[styles.thumb, { backgroundColor: c.color }]} />
-                )}
-                <AppText variant="bodyStrong" color={selected ? colors.lime : colors.black} style={styles.coverText}>
-                  {coverLabel(c.key)}
-                </AppText>
-              </Pressable>
-            );
-          })}
-        </View>
-      </View>
+      <CoverPicker value={cover} onChange={setCover} />
 
       <TextField
         label={t('create.dateLabel')}
@@ -125,22 +98,3 @@ export default function NewTripScreen() {
     </FormScreen>
   );
 }
-
-const styles = StyleSheet.create({
-  group: { gap: space.s },
-  covers: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s },
-  cover: {
-    minHeight: touchTarget,
-    paddingLeft: 6,
-    paddingRight: space.l,
-    borderRadius: radius.pill,
-    backgroundColor: colors.surface,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.s,
-  },
-  coverSelected: { backgroundColor: colors.black },
-  thumb: { width: 32, height: 32, borderRadius: 16 },
-  coverText: { fontSize: 15 },
-  pressed: { transform: [{ scale: 0.97 }] },
-});
